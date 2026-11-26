@@ -16,7 +16,7 @@ impl Celov {
   pub fn new() -> Result<Celov, Box<dyn std::error::Error>> {
     Ok(Celov {
       editor: Editor::new()?,
-      fgit: Git::new("~/impl/celov/")?,
+      fgit: Git::new("~/proj/celov/")?,
       watcher_signal: WatchSignals::spawn()?,
     })
   }
