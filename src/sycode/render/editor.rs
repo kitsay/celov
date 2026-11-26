@@ -1,11 +1,20 @@
 use crate::sycode::core::Editor;
+use crossterm::{
+  event::{DisableMouseCapture, EnableMouseCapture},
+  execute,
+};
 use ratatui::DefaultTerminal;
-use std::{error::Error, result::Result};
+use std::{error::Error, io::stdout, result::Result};
 
 impl Editor {
   /// Result returning wrapper around [`ratatui::run`]. Purely cosmetic.
   pub fn run(&mut self) -> Result<(), Box<dyn Error>> {
-    ratatui::run(|terminal| self.renderer(terminal))?;
+    ratatui::run(|terminal| {
+      execute!(stdout(), EnableMouseCapture)?;
+      self.renderer(terminal)
+    })?;
+
+    execute!(stdout(), DisableMouseCapture)?;
     Ok(())
   }
 
