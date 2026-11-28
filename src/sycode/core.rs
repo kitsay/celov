@@ -3,6 +3,7 @@ use std::io::{self, Error, ErrorKind};
 use std::path::{Path, PathBuf};
 use std::{fs, io::BufReader};
 
+use crate::celov::Celov;
 use crate::sycode::cursor::cursor_struct::Cursor;
 use crate::sycode::keymaps::modal::ModeType;
 use crate::sycode::softwrap::word_wrap::Softwrap;
@@ -25,27 +26,9 @@ pub struct Editor {
 
 #[allow(dead_code)]
 impl Editor {
-  /// Parses String into PathBuf via crate: `Shellexpand`.
-  pub fn string_to_path(path_string: &str) -> io::Result<PathBuf> {
-    let expanded = shellexpand::full(path_string).map_err(|e| {
-      Error::new(
-        ErrorKind::InvalidInput,
-        format!("failed to expand path `{path_string}`: {e}"),
-      )
-    })?;
-
-    let canonical = Path::new(expanded.as_ref()).canonicalize().map_err(|e| {
-      Error::new(
-        e.kind(),
-        format!("path `{expanded}` does not exist or is inaccessible (from `{path_string}`): {e}"),
-      )
-    })?;
-
-    Ok(canonical)
-  }
 
   pub fn new() -> io::Result<Editor> {
-    let reader = BufReader::new(fs::File::open(Self::string_to_path(
+    let reader = BufReader::new(fs::File::open(Celov::string_to_path(
       "~/proj/celov/src/bin/txt.txt",
     )?)?);
     Ok(Self {
