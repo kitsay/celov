@@ -26,16 +26,16 @@ impl Softwrap {
     let mut grapheme_data = Vec::new();
     let mut cumsum_width_counter = 0;
 
-    for (byte_idx_start, grapheme) in line.grapheme_indices(true) {
+    for (grapheme_start_byte_idx, grapheme) in line.grapheme_indices(true) {
       // Track the cumsum width.
       cumsum_width_counter += grapheme.width();
 
       // .len() for any &str returns the exclusive byte idx where it ends.
       // The below arithimetic is -> prev byte idx offset + byte idx of grapheme
-      let byte_idx_exclusive_end = byte_idx_start + grapheme.len();
+      let grapheme_end_byte_idx = grapheme_start_byte_idx + grapheme.len();
 
       // The exclusive range of the grapheme.
-      let range = byte_idx_start..byte_idx_exclusive_end;
+      let range = grapheme_start_byte_idx..grapheme_end_byte_idx;
 
       grapheme_data.push(GraphemeData {
         cumsum_width: cumsum_width_counter,
