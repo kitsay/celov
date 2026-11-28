@@ -1,6 +1,6 @@
 use crate::celov::Celov;
 use std::io::{self, Error, ErrorKind};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 impl Celov {
   /// Expands `~` and `$VARS` without requiring the path to exist.
