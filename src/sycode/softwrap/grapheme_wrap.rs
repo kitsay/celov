@@ -22,7 +22,7 @@ impl Softwrap {
     overflowed_line[..overflowed_word_end].to_string()
   }
   /// Returns [`GraphemeData`] conatining byte index boundary and cumulative width of each grapheme.
-  fn get_graphemes(line: &str) -> Vec<GraphemeData> {
+  fn generate_grapheme_data(line: &str) -> Vec<GraphemeData> {
     let mut grapheme_data = Vec::new();
     let mut cumsum_width_counter = 0;
 
@@ -48,7 +48,7 @@ impl Softwrap {
 
   /// Returns the nearmost byte index for the line string that fits well into the row of given viewport's width.
   fn get_nearmost_grapheme_byte_idx(line: &str, viewport_width: usize) -> usize {
-    let grapheme_data = Self::get_graphemes(line);
+    let grapheme_data = Self::generate_grapheme_data(line);
     let data_idx = grapheme_data.partition_point(|data| data.cumsum_width <= viewport_width);
 
     grapheme_data
