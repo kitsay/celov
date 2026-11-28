@@ -22,7 +22,7 @@ impl Softwrap {
     overflowed_line[..overflowed_word_end].to_string()
   }
   /// Returns [`GraphemeData`] conatining byte index boundary and cumulative width of each grapheme.
-  fn generate_grapheme_data(line: &str) -> Vec<GraphemeData> {
+  pub fn generate_grapheme_data(line: &str) -> Vec<GraphemeData> {
     let mut vector_grapheme_data = Vec::new();
     let mut cumsum_width_counter = 0;
 
