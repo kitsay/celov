@@ -23,7 +23,7 @@ impl Softwrap {
   }
   /// Returns [`GraphemeData`] conatining byte index boundary and cumulative width of each grapheme.
   fn generate_grapheme_data(line: &str) -> Vec<GraphemeData> {
-    let mut grapheme_data = Vec::new();
+    let mut vector_grapheme_data = Vec::new();
     let mut cumsum_width_counter = 0;
 
     for (grapheme_start_byte_idx, grapheme) in line.grapheme_indices(true) {
@@ -37,13 +37,13 @@ impl Softwrap {
       // The exclusive range of the grapheme.
       let range = grapheme_start_byte_idx..grapheme_end_byte_idx;
 
-      grapheme_data.push(GraphemeData {
+      vector_grapheme_data.push(GraphemeData {
         cumsum_width: cumsum_width_counter,
         byte_idx_range: range,
       });
     }
 
-    grapheme_data
+    vector_grapheme_data
   }
 
   /// Returns the nearmost byte index for the line string that fits well into the row of given viewport's width.
