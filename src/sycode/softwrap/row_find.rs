@@ -7,6 +7,7 @@ use crate::sycode::softwrap::word_wrap::Softwrap;
 pub struct CursorLineData {
   pub rope_line_no: usize,
   pub max_width: usize,
+  pub slice_idx: usize,
 }
 
 #[allow(dead_code)]
@@ -56,9 +57,48 @@ impl Softwrap {
         return Some(CursorLineData {
           rope_line_no: *line_no,
           max_width,
+          slice_idx: idx_num,
         });
       }
     }
     None
+  }
+
+  // Returns the global byte idx of grapheme under cursor.
+  pub fn get_cursor_grapheme_global_byte_idx(&self, cline_data: &CursorLineData, cursor_col: usize) -> usize {
+    // This would track global byte position of each grapheme.
+    let mut running_byte = 0usize;
+
+    for (idx, slice) in self
+      .display_lines
+      .get(&cline_data.rope_line_no)
+      .unwrap()
+      .slices
+      .iter()
+      .enumerate()
+    {
+      // Return preperation for the case where
+      // the index of the slices vector of the rope line is being the iterated.
+      // Basically, the row at which our cursor is before Resize Event.
+      if idx == cline_data.slice_idx {
+        let vec_grapheme_data = Softwrap::generate_grapheme_data(slice);
+        for grapheme_data in vec_grapheme_data.iter() {
+          if cursor_col == grapheme_data.cumsum_width {
+            // turn it global byte idx
+            running_byte += grapheme_data.byte_idx_range.start;
+            break;
+          }
+        }
+      }
+
+      // sync running byte 
+      //
+      //
+      // Since, a string can be written as:
+      //
+      // byte_length = 0..string.len()
+      running_byte += slice.len();
+    }
+    running_byte
   }
 }
