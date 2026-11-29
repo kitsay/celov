@@ -91,12 +91,17 @@ impl Softwrap {
         }
       }
 
-      // sync running byte 
-      //
-      //
       // Since, a string can be written as:
       //
-      // byte_length = 0..string.len()
+      // base1 = byte_length1 = string.len()
+      //
+      // the string2 if being joined to string1 then the global byte index of grapheme's of second string will be: 
+      // gbyte_idx = base1 + local_byte_idx 
+      //
+      // Note: Base2 = Base1 + string_two.len()
+      // Base1 + Base2 = Base3 for 3rd string.
+      //
+      // This method is called `Running Offset` so I named the variable `running_byte` for convinience.
       running_byte += slice.len();
     }
     running_byte
