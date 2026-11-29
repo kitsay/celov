@@ -6,11 +6,12 @@ use unicode_width::UnicodeWidthStr;
 use crate::sycode::softwrap::word_wrap::Softwrap;
 
 /// Contains grapheme aware break related data for the concerned grapheme of the concerned string.
+#[derive(Debug)]
 pub struct GraphemeData {
   /// Cumulative sum of the grapheme's cell width.
-  cumsum_width: usize,
+  pub cumsum_width: usize,
   /// The byte index boundary range(Inclusive) of the grapheme.
-  byte_idx_range: std::ops::Range<usize>,
+  pub byte_idx_range: std::ops::Range<usize>,
 }
 
 impl Softwrap {
