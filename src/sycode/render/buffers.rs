@@ -16,7 +16,7 @@ impl Editor {
     );
 
     let mut lines: Vec<ratatui::text::Line> = Vec::new();
-    for (_k, v) in self.softwrap.display_lines.iter() {
+    for v in self.softwrap.display_lines.values() {
       for slice in v.slices.iter() {
         let debugger_slice = Self::escape_hidden_chars(slice);
 
