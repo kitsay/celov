@@ -14,8 +14,8 @@ pub struct CursorLineData {
 impl Softwrap {
   // Returns the rope line number along width of the row number entered.
   // May return None if the given row number is greater than the total rows present.
-  pub fn get_cursor_line_data(&self, row: usize) -> Option<CursorLineData> {
-    if row
+  pub fn get_cursor_line_data(&self, cursor_row: usize) -> Option<CursorLineData> {
+    if cursor_row
       > self
         .display_lines
         .last_key_value()
@@ -29,11 +29,11 @@ impl Softwrap {
     }
 
     for (line_no, data) in self.display_lines.iter() {
-      if data.row_range.end.saturating_sub(1) < row {
+      if data.row_range.end.saturating_sub(1) < cursor_row {
         continue;
       }
 
-      if data.row_range.end.saturating_sub(1) >= row {
+      if data.row_range.end.saturating_sub(1) >= cursor_row {
         // Rows and row_range are zero indexed.
         // row_range.start is the row offset
 
@@ -52,7 +52,7 @@ impl Softwrap {
         //
         // So, 12 - 8 = 4 == zero_index_num at 12.
         // Hence:
-        let idx_num = row - data.row_range.start;
+        let idx_num = cursor_row - data.row_range.start;
         let max_width = data.slices.get(idx_num).unwrap().width();
         return Some(CursorLineData {
           rope_line_no: *line_no,
@@ -83,7 +83,11 @@ impl Softwrap {
       if idx == cline_data.slice_idx {
         let vec_grapheme_data = Softwrap::generate_grapheme_data(slice);
         for grapheme_data in vec_grapheme_data.iter() {
-          if cursor_col == grapheme_data.cumsum_width {
+
+          // Task: Check and compare the value of subtracted and unsubtracted .
+          //
+          // Reason to subtract: I am really confused on what will be the cumsum and real col at a grapheme. Since a cumsum is not 0 indexed but my cursor cordinates are, so, it is quite confusing.
+          if cursor_col == grapheme_data.cumsum_width.saturating_sub(1){
             // turn it global byte idx
             running_byte += grapheme_data.byte_idx_range.start;
             break;
