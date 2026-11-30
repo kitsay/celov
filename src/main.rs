@@ -1,6 +1,6 @@
-use crate::celov::Celov;
+use crate::app::App;
 
-mod celov;
+mod app;
 mod cmd;
 mod fgit;
 mod misc;
@@ -8,8 +8,8 @@ mod sycode;
 
 fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
   cmd::parser();
-  let mut app = Celov::new()?;
+  let mut app = App::new()?;
   app.editor.run()?;
-  Celov::write_to_log((app.editor.cursor.col_pos, app.editor.cursor.row_pos))?;
+  App::write_to_log((app.editor.cursor.col_pos, app.editor.cursor.row_pos))?;
   Ok(())
 }
