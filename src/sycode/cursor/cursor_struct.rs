@@ -7,6 +7,4 @@ pub struct Cursor {
   pub col_pos: usize,
   /// Position of cursor in rows.
   pub row_pos: usize,
-  /// The rope line index the cursor is standing on.
-  pub current_line_idx: usize,
 }
