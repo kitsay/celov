@@ -1,3 +1,5 @@
+pub mod misc;
+
 use crate::{
   fgit::{Git, watcher::WatchSignals},
   sycode::init::Editor,

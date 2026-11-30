@@ -6,14 +6,14 @@ use std::{
   fs::{File, OpenOptions},
 };
 
-use crate::celov::Celov;
+use crate::app::App;
 
-impl Celov {
+impl App {
   fn create_log_file() -> std::result::Result<File, Box<dyn Error>> {
     let file = OpenOptions::new()
       .create(true)
       .append(true)
-      .open(Celov::expand_path("~/proj/celov/src/logs/l1.txt")?)?;
+      .open(App::expand_path("~/proj/celov/src/logs/l1.txt")?)?;
     Ok(file)
   }
 

@@ -2,7 +2,7 @@ use ropey::Rope;
 use std::io::{self};
 use std::{fs, io::BufReader};
 
-use crate::celov::Celov;
+use crate::app::App;
 use crate::sycode::cursor::cursor_struct::Cursor;
 use crate::sycode::events::keymaps::modal::ModeType;
 use crate::sycode::softwrap::word_wrap::Softwrap;
@@ -24,7 +24,7 @@ pub struct Editor {
 #[allow(dead_code)]
 impl Editor {
   pub fn new() -> io::Result<Editor> {
-    let reader = BufReader::new(fs::File::open(Celov::string_to_path(
+    let reader = BufReader::new(fs::File::open(App::string_to_path(
       "~/proj/celov/src/bin/txt.txt",
     )?)?);
     Ok(Self {

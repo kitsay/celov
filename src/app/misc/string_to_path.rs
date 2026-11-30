@@ -1,8 +1,8 @@
-use crate::celov::Celov;
+use crate::app::App;
 use std::io::{self, Error, ErrorKind};
 use std::path::PathBuf;
 
-impl Celov {
+impl App {
   /// Expands `~` and `$VARS` without requiring the path to exist.
   pub fn expand_path(path_string: &str) -> io::Result<PathBuf> {
     let expanded = shellexpand::full(path_string).map_err(|e| {
