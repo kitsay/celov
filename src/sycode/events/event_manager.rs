@@ -10,8 +10,7 @@ impl Editor {
       match event::read()? {
         Event::Key(key_event) => self.mode_flow(key_event),
         Event::Resize(col, row) => {
-
-        self.cursor.snap(&self.softwrap);
+          self.cursor.snap(&self.softwrap);
           Ok(false)
         }
         _ => Ok(false),

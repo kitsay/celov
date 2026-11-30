@@ -72,10 +72,7 @@ impl Cursor {
   }
 
   // Returns the global byte idx of grapheme under cursor.
-  pub fn get_cursor_grapheme_global_byte_idx(
-    &self,
-    softwrap: &Softwrap,
-  ) -> usize {
+  pub fn get_cursor_grapheme_global_byte_idx(&self, softwrap: &Softwrap) -> usize {
     // This would track global byte position of each grapheme.
     let mut running_byte = 0usize;
 
@@ -120,10 +117,7 @@ impl Cursor {
     running_byte
   }
 
-  pub fn get_cursor_cords(
-    &self,
-    softwrap: &Softwrap,
-  ) -> Cursor {
+  pub fn get_cursor_cords(&self, softwrap: &Softwrap) -> Cursor {
     let mut running_byte = 0usize;
     let mut cursor = Cursor::default();
     let data = softwrap
