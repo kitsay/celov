@@ -2,7 +2,7 @@ use std::error::Error;
 
 use crossterm::event::KeyEvent;
 
-use crate::sycode::core::Editor;
+use crate::sycode::init::Editor;
 
 #[derive(Default, PartialEq)]
 #[allow(dead_code)]

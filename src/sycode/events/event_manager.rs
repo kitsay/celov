@@ -1,4 +1,4 @@
-use crate::sycode::core::Editor;
+use crate::sycode::init::Editor;
 use crossterm::event::{self, Event, poll};
 use std::error::Error;
 use std::time::Duration;

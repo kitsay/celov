@@ -1,4 +1,4 @@
-use crate::sycode::{core::Editor, unicode::unicode_struct::Unicode};
+use crate::sycode::{init::Editor, unicode::unicode_struct::Unicode};
 use ratatui::{
   Frame,
   text::{Line, Text},

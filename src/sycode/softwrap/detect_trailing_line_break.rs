@@ -1,4 +1,4 @@
-use crate::sycode::core::Editor;
+use crate::sycode::init::Editor;
 /// Contains list of all recognized line break charachters that [`Ropey`] uses to mark a string as a [`RopeSlice`.]
 /// Note: This is just to map the rendered viewport line to let the caller easiky know what is the only line break character of this line.
 #[allow(dead_code)]

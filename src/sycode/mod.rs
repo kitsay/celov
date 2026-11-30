@@ -1,4 +1,4 @@
-pub mod core;
+pub mod init;
 pub mod cursor;
 pub mod events;
 pub mod render;

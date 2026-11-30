@@ -1,6 +1,6 @@
 use crate::{
   fgit::{Git, watcher::WatchSignals},
-  sycode::core::Editor,
+  sycode::init::Editor,
 };
 use std::sync::Arc;
 
