@@ -36,34 +36,12 @@ impl Editor {
         self.viewport_height = area.height as usize;
         self.viewport_width = area.width as usize;
 
-        // Render Splits.
-        self.splits.render(frame);
-
         // Render the current buffer.
         // Note: terminal.draw() don't allows to return anything except ()
         catch_error = self.display_rope(frame);
       })?;
       catch_error?;
 
-      let max_text_row = self
-        .softwrap
-        .display_lines
-        .last_key_value()
-        .map(|(_, v)| v.row_range.end)
-        .unwrap();
-
-      //
-      // This all shit is not going to solve the issue.
-      // To solve it:
-      //
-      // 1. Get cursor line's  line number.
-      // 2. Get cursor_col.
-      // 3. cursor_col < after_zoom_viewport_width then fine, cursor stays as is (make it stay).
-      // 4. else, 
-      // mutate row position and clamp max at max row.
-      // self.cursor.row_pos = self.cursor.row_pos.min(max_text_row.saturating_sub(2));
-      // let max_width = self.softwrap.get_cursor_line_data(self.cursor.col_pos).unwrap().max_width;
-      // self.cursor.col_pos = self.cursor.col_pos.min(max_width);
 
       // Open the error here.
       // Note: If Err then loop will break.
