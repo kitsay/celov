@@ -1,6 +1,8 @@
+use std::ops::Add;
+
 use unicode_width::UnicodeWidthStr;
 
-use crate::sycode::softwrap::word_wrap::Softwrap;
+use crate::sycode::{cursor::cursor_struct::Cursor, softwrap::word_wrap::Softwrap};
 
 // The data concerned to where cursor stands.
 #[allow(dead_code)]
@@ -112,5 +114,31 @@ impl Softwrap {
       running_byte += slice.len();
     }
     running_byte
+  }
+
+  pub fn get_cursor_cords(
+    &self,
+    cursor_grapheme_global_byte_pos: usize,
+    cline_data: &CursorLineData,
+    cursor_col: usize,
+  ) -> Cursor {
+    let mut running_byte = 0usize;
+    let mut cursor = Cursor::default();
+    let data = self.display_lines.get(&cline_data.rope_line_no).unwrap();
+    for (idx, slice) in data.slices.iter().enumerate() {
+      if slice.len().saturating_sub(1) < cursor_col {
+        running_byte += slice.len();
+        continue;
+      }
+      for grapheme in Softwrap::generate_grapheme_data(slice).iter() {
+        if grapheme.byte_idx_range.start.add(running_byte) == cursor_grapheme_global_byte_pos {
+          cursor = Cursor {
+            row_pos: data.row_range.start.add(idx),
+            col_pos: grapheme.cumsum_width.saturating_sub(1),
+          }
+        }
+      }
+    }
+    cursor
   }
 }
