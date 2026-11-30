@@ -39,7 +39,6 @@ impl Editor {
         // Render the current buffer.
         // Note: terminal.draw() don't allows to return anything except ()
         catch_error = self.display_rope(frame);
-        self.cursor.build_pre_resize_cursor_data(&self.softwrap);
       })?;
       catch_error?;
 
