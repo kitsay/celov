@@ -65,7 +65,11 @@ impl Softwrap {
   }
 
   // Returns the global byte idx of grapheme under cursor.
-  pub fn get_cursor_grapheme_global_byte_idx(&self, cline_data: &CursorLineData, cursor_col: usize) -> usize {
+  pub fn get_cursor_grapheme_global_byte_idx(
+    &self,
+    cline_data: &CursorLineData,
+    cursor_col: usize,
+  ) -> usize {
     // This would track global byte position of each grapheme.
     let mut running_byte = 0usize;
 
@@ -83,11 +87,10 @@ impl Softwrap {
       if idx == cline_data.slice_idx {
         let vec_grapheme_data = Softwrap::generate_grapheme_data(slice);
         for grapheme_data in vec_grapheme_data.iter() {
-
           // Task: Check and compare the value of subtracted and unsubtracted .
           //
           // Reason to subtract: I am really confused on what will be the cumsum and real col at a grapheme. Since a cumsum is not 0 indexed but my cursor cordinates are, so, it is quite confusing.
-          if cursor_col == grapheme_data.cumsum_width.saturating_sub(1){
+          if cursor_col == grapheme_data.cumsum_width.saturating_sub(1) {
             // turn it global byte idx
             running_byte += grapheme_data.byte_idx_range.start;
             break;
@@ -99,8 +102,8 @@ impl Softwrap {
       //
       // base1 = byte_length1 = string.len()
       //
-      // the string2 if being joined to string1 then the global byte index of grapheme's of second string will be: 
-      // gbyte_idx = base1 + local_byte_idx 
+      // the string2 if being joined to string1 then the global byte index of grapheme's of second string will be:
+      // gbyte_idx = base1 + local_byte_idx
       //
       // Note: Base2 = Base1 + string_two.len()
       // Base1 + Base2 = Base3 for 3rd string.

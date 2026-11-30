@@ -42,7 +42,6 @@ impl Editor {
       })?;
       catch_error?;
 
-
       // Open the error here.
       // Note: If Err then loop will break.
 

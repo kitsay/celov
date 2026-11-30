@@ -2,7 +2,7 @@ use crate::sycode::{core::Editor, events::keymaps::modal::ModeType};
 use crossterm::event::{KeyCode, KeyModifiers};
 use std::error::Error;
 
-use crossterm::event::{ KeyEvent};
+use crossterm::event::KeyEvent;
 // True means break
 // False means continue the loop
 #[allow(dead_code)]

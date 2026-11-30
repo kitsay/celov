@@ -3,8 +3,8 @@ use crate::celov::Celov;
 mod celov;
 mod cmd;
 mod fgit;
-mod sycode;
 mod misc;
+mod sycode;
 
 fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
   cmd::parser();
