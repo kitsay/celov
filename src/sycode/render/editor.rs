@@ -70,7 +70,7 @@ impl Editor {
 
       // If break signal via keys then -> Break.
       // Executes specific task via keys.
-      if self.enable_modal_keymaps()? {
+      if self.event_manager()? {
         break Ok(());
       }
     }

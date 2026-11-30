@@ -1,3 +1,7 @@
+use std::error::Error;
+
+use crossterm::event::KeyEvent;
+
 use crate::sycode::core::Editor;
 
 #[derive(Default, PartialEq)]
@@ -13,11 +17,11 @@ pub enum ModeType {
 //
 // Note: The Shell and Fgit will have seperate maps from Sycode.
 impl Editor {
-  pub fn enable_modal_keymaps(&mut self) -> std::io::Result<bool> {
+  pub fn mode_flow(&mut self, key_event: KeyEvent) -> std::result::Result<bool, Box<dyn Error>> {
     match self.mode {
-      ModeType::Normal => self.normal_mode_keymaps(),
-      ModeType::Visual => self.normal_mode_keymaps(),
-      ModeType::Insert => self.insert_mode_keymaps(),
+      ModeType::Normal => Ok(self.normal_mode_keymaps(key_event)?),
+      ModeType::Visual => Ok(self.normal_mode_keymaps(key_event)?),
+      ModeType::Insert => Ok(self.insert_mode_keymaps(key_event)?),
     }
   }
 }
