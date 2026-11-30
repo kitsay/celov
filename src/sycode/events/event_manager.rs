@@ -9,7 +9,11 @@ impl Editor {
     if poll(Duration::from_millis(16))? {
       match event::read()? {
         Event::Key(key_event) => self.mode_flow(key_event),
-        Event::Resize(col, row) => Ok(false),
+        Event::Resize(col, row) => {
+
+        self.cursor.snap(&self.softwrap);
+          Ok(false)
+        }
         _ => Ok(false),
       }
     } else {
