@@ -1,6 +1,6 @@
 use crossterm::event::{KeyCode, KeyEvent};
 use std::error::Error;
-use crate::sycode::{core::Editor, keymaps::modal::ModeType};
+use crate::sycode::{core::Editor, events::keymaps::modal::ModeType};
 
 impl Editor {
   pub fn insert_mode_keymaps(

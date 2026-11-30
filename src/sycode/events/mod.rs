@@ -2,6 +2,7 @@ use crossterm::event::{self, Event, poll};
 use std::error::Error;
 use std::time::Duration;
 use crate::sycode::core::Editor;
+pub mod keymaps;
 
 #[allow(dead_code)]
 impl Editor {

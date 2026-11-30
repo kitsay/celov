@@ -4,7 +4,7 @@ use std::{fs, io::BufReader};
 
 use crate::celov::Celov;
 use crate::sycode::cursor::cursor_struct::Cursor;
-use crate::sycode::keymaps::modal::ModeType;
+use crate::sycode::events::keymaps::modal::ModeType;
 use crate::sycode::softwrap::word_wrap::Softwrap;
 use crate::sycode::unicode::icu_engines::IcuEngines;
 

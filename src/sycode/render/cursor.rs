@@ -1,7 +1,7 @@
 use std::io::stdout;
 
 use crate::sycode::cursor::cursor_struct::Cursor;
-use crate::sycode::keymaps::modal::ModeType;
+use crate::sycode::events::keymaps::modal::ModeType;
 use crossterm::cursor::SetCursorStyle;
 use crossterm::execute;
 use ratatui::Frame;
