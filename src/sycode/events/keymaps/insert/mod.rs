@@ -1,4 +1,4 @@
-use crate::sycode::{init::Editor, events::keymaps::modal::ModeType};
+use crate::sycode::{events::keymaps::modal::ModeType, init::Editor};
 use crossterm::event::{KeyCode, KeyEvent};
 use std::error::Error;
 
