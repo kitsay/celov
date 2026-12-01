@@ -19,6 +19,7 @@ pub struct Editor {
   pub icu: IcuEngines,
   pub viewport_height: usize,
   pub viewport_width: usize,
+  pub last_frame_size: (usize, usize),
 }
 
 #[allow(dead_code)]
@@ -36,6 +37,7 @@ impl Editor {
       viewport_width: 0,
       softwrap: Softwrap::default(),
       icu: IcuEngines::new(),
+      last_frame_size: (0, 0),
     })
   }
 }
