@@ -16,8 +16,8 @@ impl Cursor {
   /// Moves the cursor up by the desired rows.
   /// Intentionally clamped at row 0.
   pub fn move_up_in_rows_by(&mut self, softwrap: &Softwrap, target: usize, viewport_height: usize) {
-    self.row_pos = self.row_pos.saturating_sub(target);
-    let current_data = self.get_target_data(softwrap, self.row_pos, viewport_height);
+    self.row = self.row.saturating_sub(target);
+    let current_data = self.get_target_data(softwrap, self.row, viewport_height);
     self.adjust_col_pos(current_data);
   }
 
@@ -37,11 +37,11 @@ impl Cursor {
       .unwrap();
 
     // mutate row position and clamp max at max row.
-    self.row_pos = self
-      .row_pos
+    self.row = self
+      .row
       .saturating_add(target)
       .min(max_text_row.saturating_sub(2));
-    let current_data = self.get_target_data(softwrap, self.row_pos, viewport_height);
+    let current_data = self.get_target_data(softwrap, self.row, viewport_height);
     self.adjust_col_pos(current_data);
   }
 
@@ -102,8 +102,8 @@ impl Cursor {
   /// Adjust the col position of cursor if after up/down move it lands on any col > row's col
   fn adjust_col_pos(&mut self, target_info: TargetRowInfo) {
     let string_width = target_info.string.width();
-    if self.col_pos.ge(&string_width) {
-      self.col_pos = string_width.saturating_sub(1);
+    if self.col.ge(&string_width) {
+      self.col = string_width.saturating_sub(1);
     }
   }
 }

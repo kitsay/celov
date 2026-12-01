@@ -8,10 +8,35 @@ use ratatui::{
 impl Editor {
   pub fn draw(&mut self, frame: &mut Frame) -> Result<(), Box<dyn std::error::Error>> {
     self.update_softwrap();
+
+    // 1. Resized since last frame? Snap using THIS frame's layout.
+    if self.is_resize() {
+      if !self.cursor.anchor_dirty {
+        self.cursor.snap(&self.softwrap);
+      }
+      self.update_prev_frame_size();
+    }
+
+    // 2. Draw text, then the cursor at the (possibly snapped) position.
     self.draw_buffer(frame);
     self.cursor.render(&self.mode, frame, false)?;
-    self.cursor.build_pre_resize_cursor_data(&self.softwrap);
+
+    // 3. Save the anchor ONLY when the user moved the cursor.
+    if self.cursor.anchor_dirty {
+      self.cursor.build_pre_resize_cursor_data(&self.softwrap);
+      self.cursor.anchor_dirty = false;
+    }
+
     Ok(())
+  }
+
+  fn update_prev_frame_size(&mut self) {
+    self.last_frame_size = (self.viewport_width, self.viewport_height);
+  }
+
+  fn is_resize(&mut self) -> bool {
+    let size = (self.viewport_width, self.viewport_height);
+    size != self.last_frame_size
   }
 
   fn update_softwrap(&mut self) {
