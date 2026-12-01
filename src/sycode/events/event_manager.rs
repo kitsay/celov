@@ -15,12 +15,12 @@ impl Editor {
           let before = (self.cursor.col_pos, self.cursor.row_pos);
           let saved = self.cursor.cursor_grapheme_byte_idx;
 
-          self.update_softwrap();
+          // self.update_softwrap();
           self.cursor.snap(&self.softwrap);
 
           eprintln!(
-            "resize {col}x{row} | saved byte={saved} | before={before:?} | after=({}, {})",
-            self.cursor.col_pos, self.cursor.row_pos
+            "resize {col}x{row} | saved byte={saved} | before={before:?} | after=({}, {}) | softwrap: {:?}",
+            self.cursor.col_pos, self.cursor.row_pos, self.softwrap.display_lines.get(&self.cursor.cline_data.rope_line_no).unwrap().slices
           );
           Ok(false)
         }

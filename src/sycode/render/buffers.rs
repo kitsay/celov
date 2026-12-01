@@ -6,15 +6,6 @@ use ratatui::{
 };
 
 impl Editor {
-  pub fn update_softwrap(&mut self) {
-    self.softwrap.wrap_lines_for_viewport(
-      &mut self.rope,
-      &mut 0,
-      &self.icu,
-      self.viewport_width,
-      self.viewport_height,
-    );
-  }
   pub fn draw(&mut self, frame: &mut Frame) -> Result<(), Box<dyn std::error::Error>> {
     self.update_softwrap();
     self.draw_buffer(frame);
@@ -23,7 +14,17 @@ impl Editor {
     Ok(())
   }
 
-  pub fn draw_buffer(&mut self, frame: &mut Frame) {
+  fn update_softwrap(&mut self) {
+    self.softwrap.wrap_lines_for_viewport(
+      &mut self.rope,
+      &mut 0,
+      &self.icu,
+      self.viewport_width,
+      self.viewport_height,
+    );
+  }
+
+  fn draw_buffer(&mut self, frame: &mut Frame) {
     let mut lines: Vec<ratatui::text::Line> = Vec::new();
     for v in self.softwrap.display_lines.values() {
       for slice in v.slices.iter() {
@@ -41,6 +42,7 @@ impl Editor {
     let paragraph = Paragraph::new(Text::from(lines));
     frame.render_widget(paragraph, frame.area());
   }
+
   fn escape_hidden_chars(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for c in s.chars() {
