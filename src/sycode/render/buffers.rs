@@ -15,7 +15,7 @@ impl Editor {
       self.viewport_height,
     );
   }
-  pub fn display_rope(&mut self, frame: &mut Frame) -> Result<(), Box<dyn std::error::Error>> {
+  pub fn draw(&mut self, frame: &mut Frame) -> Result<(), Box<dyn std::error::Error>> {
     self.update_softwrap();
     self.draw_buffer(frame);
     self.cursor.render(&self.mode, frame, false)?;
