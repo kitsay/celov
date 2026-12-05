@@ -1,3 +1,7 @@
+# Why should I develope this?
+
+Because, you need a perfectly configurated terminal text editor and fill up the gaps for which Neovim and Helix are reluctant.
+
 # Celov
 
 A **C**ombined Dev**elo**per En**v**ironment.
