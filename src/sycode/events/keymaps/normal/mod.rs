@@ -26,14 +26,14 @@ impl Editor {
       KeyCode::Char('k') | KeyCode::Up => {
         self
           .cursor
-          .move_up_in_rows_by(&self.softwrap, 1, self.viewport_height);
+          .move_up_in_rows_by(&self.softwrap, 1, self.terminal_height);
         return Ok(false);
       }
 
       KeyCode::Char('j') | KeyCode::Down => {
         self
           .cursor
-          .move_down_in_rows_by(&self.softwrap, 1, self.viewport_height);
+          .move_down_in_rows_by(&self.softwrap, 1, self.terminal_height);
         return Ok(false);
       }
 
@@ -45,7 +45,7 @@ impl Editor {
       KeyCode::Char('l') | KeyCode::Right => {
         self
           .cursor
-          .move_right(&self.softwrap, 1, self.viewport_height);
+          .move_right(&self.softwrap, 1, self.terminal_height);
         return Ok(false);
       }
 

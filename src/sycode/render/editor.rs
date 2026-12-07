@@ -29,12 +29,13 @@ impl Editor {
 
       // The main rendering function for Celov.
       terminal.draw(|frame| {
+
         // Get frames height and width.
         let area = frame.area();
 
         // Save for project wide access.
-        self.viewport_height = area.height as usize;
-        self.viewport_width = area.width as usize;
+        self.terminal_height = area.height as usize;
+        self.terminal_width = area.width as usize;
 
         // Render the current buffer.
         // Note: terminal.draw() don't allows to return anything except ()

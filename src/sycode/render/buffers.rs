@@ -33,11 +33,11 @@ impl Editor {
   }
 
   fn update_prev_frame_size(&mut self) {
-    self.last_frame_size = (self.viewport_width, self.viewport_height);
+    self.last_frame_size = (self.terminal_width, self.terminal_height);
   }
 
   fn is_resize(&mut self) -> bool {
-    let size = (self.viewport_width, self.viewport_height);
+    let size = (self.terminal_width, self.terminal_height);
     size != self.last_frame_size
   }
 
@@ -46,8 +46,8 @@ impl Editor {
       &mut self.rope,
       &mut 0,
       &self.icu,
-      self.viewport_width,
-      self.viewport_height,
+      self.terminal_width,
+      self.terminal_height,
     );
   }
 

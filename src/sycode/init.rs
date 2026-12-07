@@ -20,9 +20,9 @@ pub struct Editor {
   pub panes: Panes,
   pub icu: IcuEngines,
   // height of viewport pane
-  pub viewport_height: usize,
+  pub terminal_height: usize,
   // width of viewport pane
-  pub viewport_width: usize,
+  pub terminal_width: usize,
   pub last_frame_size: (usize, usize),
 }
 
@@ -37,8 +37,8 @@ impl Editor {
       rope: Rope::from_reader(reader)?,
       cursor: Cursor::default(),
       mode: ModeType::Normal,
-      viewport_height: 0,
-      viewport_width: 0,
+      terminal_height: 0,
+      terminal_width: 0,
       softwrap: Softwrap::default(),
       icu: IcuEngines::new(),
       last_frame_size: (0, 0),
