@@ -5,6 +5,7 @@ use std::{fs, io::BufReader};
 use crate::app::App;
 use crate::sycode::cursor::cursor_struct::Cursor;
 use crate::sycode::events::keymaps::modal::ModeType;
+use crate::sycode::panes::layout::Panes;
 use crate::sycode::softwrap::word_wrap::Softwrap;
 use crate::sycode::unicode::icu_engines::IcuEngines;
 
@@ -16,8 +17,11 @@ pub struct Editor {
   pub cursor: Cursor,
   pub mode: ModeType,
   pub softwrap: Softwrap,
+  pub panes: Panes,
   pub icu: IcuEngines,
+  // height of viewport pane
   pub viewport_height: usize,
+  // width of viewport pane
   pub viewport_width: usize,
   pub last_frame_size: (usize, usize),
 }
@@ -38,6 +42,7 @@ impl Editor {
       softwrap: Softwrap::default(),
       icu: IcuEngines::new(),
       last_frame_size: (0, 0),
+      panes: Panes::default(),
     })
   }
 }
