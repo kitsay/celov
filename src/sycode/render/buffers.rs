@@ -7,6 +7,8 @@ use ratatui::{
 
 impl Editor {
   pub fn draw(&mut self, frame: &mut Frame) -> Result<(), Box<dyn std::error::Error>> {
+    let numline_width = self.build_numline_width();
+    self.panes.divide(frame, numline_width);
     self.update_softwrap();
 
     // 1. Resized since last frame? Snap using THIS frame's layout.
