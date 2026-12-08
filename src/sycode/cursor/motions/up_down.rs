@@ -17,7 +17,7 @@ impl Cursor {
   /// Intentionally clamped at row 0.
   pub fn move_up_in_rows_by(&mut self, softwrap: &Softwrap, target: usize, viewport_height: usize) {
     self.row = self.row.saturating_sub(target);
-    let current_data = self.get_target_row_info(softwrap, self.row, viewport_height);
+    let current_data = self.get_land_site_data(softwrap, self.row, viewport_height);
     self.land_to_end(current_data);
   }
 
@@ -41,12 +41,12 @@ impl Cursor {
       .row
       .saturating_add(target)
       .min(max_text_row.saturating_sub(2));
-    let current_data = self.get_target_row_info(softwrap, self.row, viewport_height);
+    let current_data = self.get_land_site_data(softwrap, self.row, viewport_height);
     self.land_to_end(current_data);
   }
 
   /// Get the target row's rope line index along stribg data where the cursor has to land.
-  pub fn get_target_row_info(
+  pub fn get_land_site_data(
     &mut self,
     softwrap: &Softwrap,
     target: usize,

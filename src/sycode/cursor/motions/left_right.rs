@@ -9,7 +9,7 @@ impl Cursor {
   }
 
   pub fn move_right(&mut self, softwrap: &Softwrap, target: usize, viewport_height: usize) {
-    let target_data = self.get_target_row_info(softwrap, self.row, viewport_height);
+    let target_data = self.get_land_site_data(softwrap, self.row, viewport_height);
     self.col = self
       .col
       .saturating_add(target)
