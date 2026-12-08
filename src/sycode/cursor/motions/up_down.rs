@@ -18,7 +18,7 @@ impl Cursor {
   pub fn move_up_in_rows_by(&mut self, softwrap: &Softwrap, target: usize, viewport_height: usize) {
     self.row = self.row.saturating_sub(target);
     let current_data = self.get_target_data(softwrap, self.row, viewport_height);
-    self.adjust_col_pos(current_data);
+    self.land_to_end(current_data);
   }
 
   /// Moves the cursor down by the desired rows.
@@ -42,7 +42,7 @@ impl Cursor {
       .saturating_add(target)
       .min(max_text_row.saturating_sub(2));
     let current_data = self.get_target_data(softwrap, self.row, viewport_height);
-    self.adjust_col_pos(current_data);
+    self.land_to_end(current_data);
   }
 
   /// Get the target row's rope line index along stribg data where the cursor has to land.
@@ -95,11 +95,23 @@ impl Cursor {
 
     TargetRowInfo::default()
   }
-
-  /// Adjust the col position of cursor if after up/down move it lands on any col > row's col
-  fn adjust_col_pos(&mut self, target_info: TargetRowInfo) {
+  /// Whenever your current cursor's `row` positon
+  /// on the cursor `line` is greater than
+  /// `width` of target line (the line cursor has to land on).
+  /// 
+  /// Then this function sets the
+  /// cursor's `row` to the end of `targt row`
+  /// to avoid landing at invalid place in
+  /// document buffer.
+  fn land_to_end(&mut self, target_info: TargetRowInfo) {
+    // Get the cell width of the row line
+    // the cursor has to land at.
     let string_width = target_info.string.width();
+    // If, cursor's `col` positon is greater than 
+    // the `string_width` then ...
     if self.col.ge(&string_width) {
+      // set the col position of cursor
+      // to the end of string
       self.col = string_width.saturating_sub(1);
     }
   }
