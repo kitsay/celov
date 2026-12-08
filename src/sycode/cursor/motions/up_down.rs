@@ -49,13 +49,13 @@ impl Cursor {
   pub fn get_land_site_data(
     &mut self,
     softwrap: &Softwrap,
-    target: usize,
+    target_row: usize,
     viewport_height: usize,
   ) -> TargetRowInfo {
     // Return the last slice of the displayed lines for target greater than viewport.
     //
     // If target is greater than the rows present in viewport...
-    if target > viewport_height {
+    if target_row > viewport_height {
       // get the last most displayed line
       if let Some((rope_line_idx, rope_slices)) = softwrap.display_lines.last_key_value() {
         // return the string and rope line idx
@@ -66,7 +66,8 @@ impl Cursor {
       }
     }
 
-    // Triggers only if target < viewport_height.
+    // Triggers only if target <= viewport_height.
+    // Basically, target row is inside or equals viewoprt's height.
     for (idx, data) in softwrap.display_lines.iter() {
       // A basic logic to get the exact row
       // positon of target in display_lines
@@ -79,7 +80,7 @@ impl Cursor {
       // 6 > (4 - 1) in range 0..4, skip
       // 6 < (9 - 1) in range 4..9, pick
       //
-      if target > data.row_range.end.saturating_sub(1) {
+      if target_row > data.row_range.end.saturating_sub(1) {
         continue;
       } else {
         // Now, this handles the case where:
@@ -99,7 +100,7 @@ impl Cursor {
         // we get 6 at 2nd positon (zero indexed counting 0, 1, 2)
         //
         //
-        let range_position = target - data.row_range.start;
+        let range_position = target_row - data.row_range.start;
 
         // access the exact index
         let slice = data.slices.get(range_position).unwrap();
@@ -112,6 +113,7 @@ impl Cursor {
       }
     }
 
+    // Returns default when nothing matches above.
     TargetRowInfo::default()
   }
 
