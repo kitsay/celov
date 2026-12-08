@@ -45,7 +45,7 @@ impl Cursor {
     self.land_to_end(current_data);
   }
 
-  /// Get the target row's rope line index along stribg data where the cursor has to land.
+  /// Returns the [`TargetRowInfo`] containing the `row` as [`String`] and the `rope_line_idx` the row belongs to. 
   pub fn get_land_site_data(
     &mut self,
     softwrap: &Softwrap,
