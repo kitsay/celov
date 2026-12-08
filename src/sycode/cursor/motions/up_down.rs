@@ -52,15 +52,13 @@ impl Cursor {
     target: usize,
     viewport_height: usize,
   ) -> TargetRowInfo {
-    let mut target_info = TargetRowInfo::default();
-
     // Return the last slice of the displayed lines for target greater than viewport.
     if target > viewport_height {
       if let Some((idx, value)) = softwrap.display_lines.last_key_value() {
-        target_info = TargetRowInfo {
+        return TargetRowInfo {
           string: value.slices.last().unwrap().clone(),
           line_idx: *idx,
-        }
+        };
       }
     }
 
@@ -89,14 +87,13 @@ impl Cursor {
       let slice = data.slices.get(range_position.saturating_sub(1)).unwrap();
 
       // mutate
-      target_info = TargetRowInfo {
+      return TargetRowInfo {
         line_idx: *idx,
         string: slice.clone(),
       };
-      break;
     }
 
-    target_info
+    TargetRowInfo::default()
   }
 
   /// Adjust the col position of cursor if after up/down move it lands on any col > row's col
