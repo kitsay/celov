@@ -67,6 +67,9 @@ impl Cursor {
         return TargetRowInfo {
           string: rope_slices.slices.last().unwrap().clone(),
           rope_line_idx: *rope_line_idx,
+
+          // Cuz, I am currently clamping to the end of viewport.
+          is_last_slice: true,
         };
       }
     }
@@ -106,6 +109,8 @@ impl Cursor {
         //
         //
         let range_position = target_row - data.row_range.start;
+      
+        let is_last_slice = range_position == data.row_range.len().saturating_sub(1);
 
         // access the exact index
         let slice = data.slices.get(range_position).unwrap();
@@ -114,6 +119,7 @@ impl Cursor {
         return TargetRowInfo {
           rope_line_idx: *idx,
           string: slice.clone(),
+          is_last_slice, 
         };
       }
     }
