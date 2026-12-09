@@ -8,6 +8,11 @@ use crate::sycode::{cursor::cursor_struct::Cursor, softwrap::word_wrap::Softwrap
 pub struct TargetRowInfo {
   pub rope_line_idx: usize,
   pub string: String,
+  // True if the row is last slice
+  // of the wrapped rope it belogs to.
+  //
+  // Note: Is true by default.
+  pub is_last_slice: bool,
 }
 
 #[allow(dead_code)]
