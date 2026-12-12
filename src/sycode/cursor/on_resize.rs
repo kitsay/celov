@@ -24,6 +24,10 @@ impl Cursor {
   // Returns the rope line number and slice index of the cursor's row.
   // Returns None if the row is greater than the total rows present.
   pub fn get_cursor_line_data(&self, softwrap: &Softwrap) -> Option<CursorRowData> {
+
+    // Todo: Find what is the meaning of...
+    //
+    //
     let last_row = softwrap
       .display_lines
       .last_key_value()?
@@ -35,20 +39,45 @@ impl Cursor {
     if self.row > last_row {
       return None;
     }
+    //
+    //
+    // ... this block.
 
-    for (line_no, data) in softwrap.display_lines.iter() {
+    for (rope_line_no, rope_slices) in softwrap.display_lines.iter() {
       // Skip lines that end before the cursor's row.
-      if data.row_range.end.saturating_sub(1) < self.row {
+      if rope_slices.row_range.end.saturating_sub(1) < self.row {
         continue;
       }
 
-      // Rows are zero indexed. Example: range 8..16, row 12 -> 12 - 8 = slice 4.
-      let idx_num = self.row - data.row_range.start;
-      let max_width = data.slices.get(idx_num)?.width();
+      // Since, Range in Rust is always in acesnding order,
+      // so, converting the position of one number into 
+      // row range can be done by:
+      // 
+      // E.g, in range 8..16, say we have to convert 
+      // 12 into zero idx
+      //
+      // If I count, 8 as 0, then 12 is 4 (using physical calculation)
+      //
+      // Now, if I do: 
+      //
+      // 12 - 8, I get 4
+      //
+      // Hence, 
+      let zero_indexed_pos = self.row - rope_slices.row_range.start;
+
+      // Turns true, when cursor is at the end
+      // most row of the wrapped document line.
+      let is_last_slice = self.row == rope_slices.row_range.end.saturating_sub(1);
+
+      // The width of slice.
+      // The cursor row width.
+      let slice_width = rope_slices.slices.get(zero_indexed_pos)?.width();
+
       return Some(CursorRowData {
-        rope_line_no: *line_no,
-        cursor_row_width: max_width,
-        slice_idx: idx_num,
+        rope_line_no: *rope_line_no,
+        cursor_row_width: slice_width,
+        slice_idx: zero_indexed_pos,
+        is_last_slice,
       });
     }
     None
