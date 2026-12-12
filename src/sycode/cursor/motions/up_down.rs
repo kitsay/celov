@@ -21,9 +21,17 @@ impl Cursor {
   /// Moves the cursor up by the desired rows.
   /// Intentionally clamped at row 0.
   pub fn move_up_in_rows_by(&mut self, softwrap: &Softwrap, target: usize, viewport_height: usize) {
+    // For row < target
+    //
+    // Let, target = 100, row = 2
+    // so, 2 - 100 = -98, but saturating sub 
+    // would make it 0.
+    //
+    // For row > target, this works just fine.
     self.row = self.row.saturating_sub(target);
-    let current_data = self.get_land_site_data(softwrap, self.row, viewport_height);
-    self.land_to_end(current_data);
+
+    let land_site = self.get_land_site_data(softwrap, self.row, viewport_height);
+    self.land_to_end(land_site);
   }
 
   /// Moves the cursor down by the desired rows.
@@ -76,7 +84,7 @@ impl Cursor {
 
     // Triggers only if target <= viewport_height.
     // Basically, target row is inside or equals viewoprt's height.
-    for (idx, data) in softwrap.display_lines.iter() {
+    for (rope_line_idx, rope_slices) in softwrap.display_lines.iter() {
       // A basic logic to get the exact row
       // positon of target in display_lines
       //
@@ -88,7 +96,7 @@ impl Cursor {
       // 6 > (4 - 1) in range 0..4, skip
       // 6 < (9 - 1) in range 4..9, pick
       //
-      if target_row > data.row_range.end.saturating_sub(1) {
+      if target_row > rope_slices.row_range.end.saturating_sub(1) {
         continue;
       } else {
         // Now, this handles the case where:
@@ -108,16 +116,16 @@ impl Cursor {
         // we get 6 at 2nd positon (zero indexed counting 0, 1, 2)
         //
         //
-        let range_position = target_row - data.row_range.start;
+        let range_position = target_row - rope_slices.row_range.start;
       
-        let is_last_slice = range_position == data.row_range.len().saturating_sub(1);
+        let is_last_slice = range_position == rope_slices.row_range.len().saturating_sub(1);
 
         // access the exact index
-        let slice = data.slices.get(range_position).unwrap();
+        let slice = rope_slices.slices.get(range_position).unwrap();
 
         // return
         return TargetRowInfo {
-          rope_line_idx: *idx,
+          rope_line_idx: *rope_line_idx,
           string: slice.clone(),
           is_last_slice, 
         };
@@ -136,16 +144,27 @@ impl Cursor {
   /// cursor's `row` to the end of `targt row`
   /// to avoid landing at invalid place in
   /// document buffer.
-  fn land_to_end(&mut self, target_info: TargetRowInfo) {
+  fn land_to_end(&mut self, target_row_info: TargetRowInfo) {
     // Get the cell width of the row line
     // the cursor has to land at.
-    let string_width = target_info.string.width();
+    let string_width = target_row_info.string.width();
     // If, cursor's `col` positon is greater than
     // the `string_width` then ...
     if self.col.ge(&string_width) {
       // set the col position of cursor
       // to the end of string
-      self.col = string_width.saturating_sub(1);
+      //
+      // if the target row is the end row of wrapped document line,
+      // then land just before line terminating character.
+      if target_row_info.is_last_slice {
+        self.col = string_width.saturating_sub(1);
+        return;
+      }
+
+      // The rest of the wrapped line except
+      // the last wrapped slice of that line 
+      // is almost always line terminating character free.
+      self.col = string_width;
     }
   }
 }
