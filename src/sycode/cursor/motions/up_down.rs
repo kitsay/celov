@@ -1,18 +1,40 @@
 use unicode_width::UnicodeWidthStr;
 
 use crate::sycode::{cursor::cursor_struct::Cursor, softwrap::word_wrap::Softwrap};
-
-/// Contains information about the row at which our cursor would land. Helps to smartly prevent the cursor from landing outside the coulumn width of the target row.
-#[derive(Default)]
+/// The information about the `row` of the 
+/// `viewport` pane. 
+/// Containing the informations such as:
+/// 1. The `rope_line_idx` number of the row.
+/// 2. The `data` of the row in string format.
+/// 3. Boolean check to know if that row is the last
+///    wrapped slice of the `rope` line or not.
+///    **Note:** Is by default set to `true`.
+/// 
 #[allow(dead_code)]
 pub struct TargetRowInfo {
+  /// Tells the row belongs to exactly which line
+  /// of the rope buffer.
   pub rope_line_idx: usize,
+  /// The whole text of that line.
   pub string: String,
-  // True if the row is last slice
-  // of the wrapped rope it belogs to.
-  //
-  // Note: Is true by default.
+  /// By default bool is set to `false` by rust.
+  /// But, the default of this field is intentionally `true`.
+  ///
+  /// **Reason**: I am assuming most users never use softwrap so:
+  /// by default on Softwrap being off, every document line
+  /// takes exactly 1 terminal row ,and hence, it is the
+  /// last and first slice of the unwrapped document line.
   pub is_last_slice: bool,
+}
+
+impl Default for TargetRowInfo {
+  fn default() -> Self {
+      TargetRowInfo {
+      rope_line_idx: 0,
+      string: String::new(),
+      is_last_slice: true,
+    }
+  }
 }
 
 #[allow(dead_code)]
