@@ -16,7 +16,7 @@ pub struct Cursor {
 }
 
 
-/// The data concerned to where cursor stands.
+/// The data concerned to the row where cursor stands.
 #[derive(Default, Clone, Copy)]
 #[allow(dead_code)]
 pub struct CursorRowData {
@@ -28,4 +28,6 @@ pub struct CursorRowData {
   /// Equals to the index of `slices` vector.
   /// Basically, tells at which index of the `self.softwrap.display_lines.get(rope_line_no).unwrap().slices` vector resides the `self.cursor.row`.
   pub slice_idx: usize,
+
+  pub is_last_slice: bool,
 }
